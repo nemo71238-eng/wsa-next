@@ -227,6 +227,10 @@ PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/wsa-keys/releasekey
 PRODUCT_CERTIFICATE_OVERRIDES += Bluetooth:wsa-next-bluetooth.certificate
 endif
 
-PRODUCT_BRAND := Android
-PRODUCT_MODEL := Android 15 for WSA
-PRODUCT_MANUFACTURER := WSA-Next
+# WSA-TUF fork identity. Keep the Android 15 compatibility layer and upstream
+# integrity checks unchanged while making custom builds distinguishable from
+# upstream WSA-Next releases.
+PRODUCT_SYSTEM_PROPERTIES += ro.wsatuf.brand=WSA-TUF
+PRODUCT_BRAND := WSA-TUF
+PRODUCT_MODEL := WSA-TUF Android 15
+PRODUCT_MANUFACTURER := nemo71238-eng
